@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>KRAV TANAUAN | Premium Coffee in Batangas</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    :root {
+      --gold: #d4a373;
+      --dark: #1a1a1a;
+      --light: #f9f5f0;
+      --beige: #e8d9c0;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      line-height: 1.7;
+      color: #333;
+    }
+
+    /* Navigation */
+    nav {
+      position: fixed;
+      top: 0; width: 100%;
+      background: rgba(26,26,26,0.97);
+      backdrop-filter: blur(12px);
+      z-index: 1000;
+      transition: all 0.3s;
+    }
+    .nav-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 18px 25px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: 5px;
+      color: white;
+    }
+    .nav-links {
+      display: flex;
+      gap: 35px;
+    }
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+
+    .hamburger {
+      display: none;
+      color: white;
+      font-size: 30px;
+      cursor: pointer;
+    }
+
+    /* Hero */
+    .hero {
+      height: 100vh;
+      min-height: 720px;
+      background: linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.8)), 
+                  url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?ixlib=rb-4.0.3&auto=format&fit=crop&q=80') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      text-align: center;
+      color: white;
+    }
+    .hero-content {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    .hero h1 {
+      font-size: clamp(3.2rem, 9vw, 6rem);
+      font-weight: 700;
+      letter-spacing: 4px;
+      margin-bottom: 20px;
+    }
+    .hero p {
+      font-size: 1.35rem;
+      max-width: 680px;
+      margin: 0 auto 40px;
+    }
+    .btn {
+      padding: 16px 50px;
+      background: transparent;
+      color: white;
+      border: 2px solid var(--gold);
+      font-size: 1.1rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      cursor: pointer;
+      transition: all 0.4s;
+    }
+    .btn:hover {
+      background: var(--gold);
+      color: #1a1a1a;
+      transform: translateY(-4px);
+    }
+
+    section { padding: 110px 20px; }
+    .section-title {
+      text-align: center;
+      font-size: 2.9rem;
+      margin-bottom: 18px;
+      color: var(--dark);
+    }
+    .section-subtitle {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 80px;
+      color: #555;
+      font-size: 1.2rem;
+    }
+
+    /* Menu Section */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 25px;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+    .menu-category {
+      background: white;
+      border-radius: 15px;
+      padding: 25px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+    }
+    .menu-category h3 {
+      color: var(--gold);
+      border-bottom: 2px solid var(--gold);
+      padding-bottom: 10px;
+      margin-bottom: 20px;
+    }
+    .menu-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px dashed #ddd;
+    }
+    .menu-item:last-child { border: none; }
+
+    /* Why Choose Us */
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .why-card {
+      text-align: center;
+      padding: 35px 20px;
+    }
+    .why-card i {
+      font-size: 3.2rem;
+      color: var(--gold);
+      margin-bottom: 20px;
+    }
+
+    /* Team */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 30px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .team-member {
+      text-align: center;
+    }
+    .team-member img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 15px;
+    }
+
+    /* Reservation Form */
+    .reservation-form {
+      max-width: 700px;
+      margin: 0 auto;
+      background: white;
+      padding: 50px;
+      border-radius: 15px;
+      box-shadow: 0 15px 50px rgba(0,0,0,0.1);
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 14px;
+      margin: 10px 0;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+    .btn-primary {
+      background: var(--gold);
+      color: #1a1a1a;
+      border: none;
+      width: 100%;
+      padding: 16px;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    /* Gallery */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 15px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    .gallery img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      border-radius: 12px;
+      transition: 0.4s;
+    }
+    .gallery img:hover {
+      transform: scale(1.07);
+      filter: brightness(1.15);
+    }
+
+    /* Footer */
+    footer {
+      background: #111;
+      color: #bbb;
+      padding: 80px 20px 40px;
+      text-align: center;
+    }
+
+    .back-to-top {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: var(--gold);
+      color: #1a1a1a;
+      width: 55px;
+      height: 55px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transition: 0.4s;
+      z-index: 9999;
+    }
+    .back-to-top.show { opacity: 1; visibility: visible; }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.85);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-content {
+      background: white;
+      padding: 40px 30px;
+      max-width: 420px;
+      text-align: center;
+      border-radius: 15px;
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        position: fixed;
+        top: 0; left: -100%;
+        width: 100%; height: 100vh;
+        background: #1a1a1a;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 40px;
+        transition: 0.4s;
+      }
+      .nav-links.active { left: 0; }
+      .hamburger { display: block; }
+      section { padding: 80px 15px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav>
+    <div class="nav-container">
+      <div class="logo">KRAV TANAUAN</div>
+      <div class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#menu">Menu</a>
+        <a href="#about">About</a>
+        <a href="#reserve">Reserve</a>
+        <a href="#visit">Visit</a>
+      </div>
+      <div class="hamburger" id="hamburger">☰</div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section id="home" class="hero">
+    <div class="hero-content">
+      <h1>KRAV TANAUAN</h1>
+      <p>Where every cup tells a story of passion, quality, and the warm spirit of Batangas.</p>
+      <button class="btn" onclick="document.getElementById('reserve').scrollIntoView({behavior:'smooth'})">MAKE A RESERVATION</button>
+    </div>
+  </section>
+
+  <!-- Why Choose Us -->
+  <section>
+    <h2 class="section-title">Why KRAV TANAUAN?</h2>
+    <div class="why-grid">
+      <div class="why-card">
+        <i class="fas fa-seedling"></i>
+        <h3>Freshly Roasted</h3>
+        <p>Beans roasted in small batches weekly for maximum freshness.</p>
+      </div>
+      <div class="why-card">
+        <i class="fas fa-leaf"></i>
+        <h3>Local & Sustainable</h3>
+        <p>Supporting local farmers from Batangas and nearby provinces.</p>
+      </div>
+      <div class="why-card">
+        <i class="fas fa-heart"></i>
+        <h3>Handcrafted with Love</h3>
+        <p>Every drink is prepared with care by our passionate baristas.</p>
+      </div>
+      <div class="why-card">
+        <i class="fas fa-users"></i>
+        <h3>Community Hub</h3>
+        <p>A cozy space where friends, families, and locals connect.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Menu -->
+  <section id="menu" style="background: var(--light);">
+    <h2 class="section-title">Our Menu</h2>
+    <p class="section-subtitle">Signature drinks crafted with the finest ingredients</p>
+
+    <div class="menu-grid">
+      <!-- Hot Drinks -->
+      <div class="menu-category">
+        <h3>Hot Coffee</h3>
+        <div class="menu-item"><span>Espresso</span><span>₱95</span></div>
+        <div class="menu-item"><span>Americano</span><span>₱110</span></div>
+        <div class="menu-item"><span>Flat White</span><span>₱135</span></div>
+        <div class="menu-item"><span>Cappuccino</span><span>₱130</span></div>
+        <div class="menu-item"><span>Caramel Latte</span><span>₱155</span></div>
+      </div>
+
+      <!-- Iced Drinks -->
+      <div class="menu-category">
+        <h3>Iced & Cold Brew</h3>
+        <div class="menu-item"><span>Iced Americano</span><span>₱125</span></div>
+        <div class="menu-item"><span>Cold Brew</span><span>₱145</span></div>
+        <div class="menu-item"><span>Matcha Latte</span><span>₱160</span></div>
+        <div class="menu-item"><span>Strawberry Cream</span><span>₱175</span></div>
+      </div>
+
+      <!-- Pastries -->
+      <div class="menu-category">
+        <h3>Pastries & Snacks</h3>
+        <div class="menu-item"><span>Butter Croissant</span><span>₱85</span></div>
+        <div class="menu-item"><span>Chocolate Muffin</span><span>₱95</span></div>
+        <div class="menu-item"><span>Avocado Toast</span><span>₱165</span></div>
+        <div class="menu-item"><span>Cheese Ensaymada</span><span>₱75</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Our Team -->
+  <section id="about">
+    <h2 class="section-title">Meet Our Team</h2>
+    <div class="team-grid">
+      <div class="team-member">
+        <img src="https://images.unsplash.com/photo-1552058544-f2b08422138a?ixlib=rb-4.0.3&auto=format&fit=crop&q=80" alt="Barista">
+        <h4>Rafael Cruz</h4>
+        <p>Head Barista & Roaster</p>
+      </div>
+      <div class="team-member">
+        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-4.0.3&auto=format&fit=crop&q=80" alt="Staff">
+        <h4>Sofia Morales</h4>
+        <p>Pastry Chef</p>
+      </div>
+      <div class="team-member">
+        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&q=80" alt="Manager">
+        <h4>Marco Villanueva</h4>
+        <p>Café Manager</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reservation -->
+  <section id="reserve" style="background:#f9f5f0;">
+    <h2 class="section-title">Reserve Your Table</h2>
+    <p class="section-subtitle">Book a cozy spot for you and your loved ones</p>
+
+    <div class="reservation-form">
+      <form id="reservationForm">
+        <input type="text" placeholder="Full Name" required>
+        <input type="email" placeholder="Email Address" required>
+        <input type="tel" placeholder="Phone Number" required>
+        <input type="date" required>
+        <select required>
+          <option value="">Select Time</option>
+          <option>8:00 AM</option>
+          <option>9:00 AM</option>
+          <option>10:00 AM</option>
+          <option>2:00 PM</option>
+          <option>3:00 PM</option>
+          <option>4:00 PM</option>
+        </select>
+        <input type="number" placeholder="Number of Guests" min="1" max="10" required>
+        <textarea placeholder="Special Requests (optional)" rows="3"></textarea>
+        <button type="submit" class="btn-primary">Confirm Reservation</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section>
+    <h2 class="section-title">Moments at KRAV</h2>
+    <div class="gallery">
+      <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?ixlib=rb-4.0.3&auto=format&fit=crop&q=80" alt="Coffee">
+      <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?ixlib=rb-4.0.3&auto=format&fit=crop&q=80" alt="Latte Art">
+      <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?ixlib=rb-4.0.3&auto=format&fit=crop&q=80" alt="Interior">
+      <img src="https://images.unsplash.com/photo-1512568400610-62da28bc8a13?ixlib=rb-4.0.3&auto=format&fit=crop&q=80" alt="Pour Over">
+    </div>
+  </section>
+
+  <!-- Visit Us -->
+  <section id="visit">
+    <h2 class="section-title">Visit Our Café</h2>
+    <div style="max-width:1100px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fit,minmax(400px,1fr)); gap:40px;">
+      <div>
+        <h3 style="margin-bottom:15px;">Our Location</h3>
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3865.123456789!2d121.123456!3d14.123456!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTTCsDA3JzI0LjAiTiAxMjHCsDA3JzI0LjAiRQ!5e0!3m2!1sen!2sph!4v123456789" width="100%" height="350" style="border:0; border-radius:12px;" allowfullscreen="" loading="lazy"></iframe>
+      </div>
+      <div>
+        <h3>Contact Information</h3>
+        <p><strong>Address:</strong> 123 Maharlika Highway, Tanauan City, Batangas</p>
+        <p><strong>Phone:</strong> +63 917 555 1234</p>
+        <p><strong>Email:</strong> hello@kravtanauan.com</p>
+        <p><strong>Hours:</strong> Daily 7:00 AM – 8:00 PM</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="logo" style="color:var(--gold); font-size:32px; margin-bottom:15px;">KRAV TANAUAN</div>
+    <p>Premium Coffee • Tanauan, Batangas • Philippines</p>
+    <p style="margin-top:30px;">© 2026 KRAV TANAUAN. All Rights Reserved.</p>
+  </footer>
+
+  <!-- Back to Top -->
+  <div class="back-to-top" id="backToTop">↑</div>
+
+  <script>
+    // Hamburger Menu
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('navLinks');
+    hamburger.addEventListener('click', () => navLinks.classList.toggle('active'));
+
+    // Back to Top
+    const backToTop = document.getElementById('backToTop');
+    window.addEventListener('scroll', () => {
+      backToTop.classList.toggle('show', window.scrollY > 600);
+    });
+    backToTop.addEventListener('click', () => window.scrollTo({top: 0, behavior: 'smooth'}));
+
+    // Reservation Form
+    document.getElementById('reservationForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      alert("Thank you! Your reservation request has been received. We'll contact you shortly.");
+      this.reset();
+    });
+
+    // Smooth scrolling
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) target.scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+  </script>
+</body>
+</html>
